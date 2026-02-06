@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Collection Bot</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-comment-dots"></i>
+                <h1>Feedback<span>Bot</span></h1>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="#collect" class="nav-link"><i class="fas fa-plus-circle"></i> Collect</a>
+                <a href="#analytics" class="nav-link"><i class="fas fa-chart-pie"></i> Analytics</a>
+                <a href="#responses" class="nav-link"><i class="fas fa-inbox"></i> Responses</a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=4A6FA5&color=fff" alt="User">
+                <span>Admin</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="dashboard-section active-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Dashboard Overview</h2>
+                    <div class="date-range">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Last 7 days</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon total-feedback">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Feedback</h3>
+                            <p class="stat-number" id="total-feedback">1,247</p>
+                            <p class="stat-change positive">+12% from last week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon satisfaction">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Satisfaction Rate</h3>
+                            <p class="stat-number" id="satisfaction-rate">84%</p>
+                            <p class="stat-change positive">+5% from last week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon response-rate">
+                            <i class="fas fa-reply"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Response Rate</h3>
+                            <p class="stat-number" id="response-rate">92%</p>
+                            <p class="stat-change negative">-2% from last week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon avg-rating">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Average Rating</h3>
+                            <p class="stat-number" id="avg-rating">4.2</p>
+                            <p class="stat-change positive">+0.3 from last week</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-bar"></i> Feedback Trend</h3>
+                            <div class="chart-filter">
+                                <select id="trend-filter">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder" id="feedback-chart">
+                            <!-- Chart would be implemented with Chart.js or similar -->
+                            <div class="mock-chart">
+                                <div class="bar" style="height: 60%;"></div>
+                                <div class="bar" style="height: 80%;"></div>
+                                <div class="bar" style="height: 45%;"></div>
+                                <div class="bar" style="height: 90%;"></div>
+                                <div class="bar" style="height: 70%;"></div>
+                                <div class="bar" style="height: 85%;"></div>
+                                <div class="bar" style="height: 95%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-pie"></i> Sentiment Analysis</h3>
+                        </div>
+                        <div class="chart-placeholder" id="sentiment-chart">
+                            <!-- Pie chart placeholder -->
+                            <div class="pie-chart">
+                                <div class="slice positive" style="--percentage: 65;"></div>
+                                <div class="slice neutral" style="--percentage: 25;"></div>
+                                <div class="slice negative" style="--percentage: 10;"></div>
+                                <div class="pie-center">
+                                    <span>65%</span>
+                                    <small>Positive</small>
+                                </div>
+                            </div>
+                            <div class="sentiment-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color positive"></span>
+                                    <span>Positive (65%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color neutral"></span>
+                                    <span>Neutral (25%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color negative"></span>
+                                    <span>Negative (10%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Feedback -->
+                <div class="recent-feedback">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Recent Feedback</h3>
+                        <a href="#responses" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="feedback-list" id="recent-feedback-list">
+                        <!-- Feedback items will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collect Feedback Section -->
+            <section id="collect" class="collect-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Collect New Feedback</h2>
+                </div>
+
+                <div class="collect-container">
+                    <!-- Feedback Form Builder -->
+                    <div class="form-builder">
+                        <h3><i class="fas fa-edit"></i> Create Feedback Form</h3>
+                        <div class="form-preview">
+                            <div class="preview-header">
+                                <h4>Feedback Form Preview</h4>
+                                <div class="preview-actions">
+                                    <button class="btn-secondary" id="reset-form">Reset</button>
+                                    <button class="btn-primary" id="copy-link">Copy Link</button>
+                                </div>
+                            </div>
+                            <div class="preview-content">
+                                <div class="form-group">
+                                    <label for="preview-rating">How would you rate your experience? *</label>
+                                    <div class="rating-input">
+                                        <div class="stars">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="preview-feedback">What could we improve? *</label>
+                                    <textarea id="preview-feedback" placeholder="Please share your feedback..." rows="4"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="preview-category">Category</label>
+                                    <select id="preview-category">
+                                        <option value="">Select a category</option>
+                                        <option value="bug">Bug Report</option>
+                                        <option value="feature">Feature Request</option>
+                                        <option value="ui">User Interface</option>
+                                        <option value="performance">Performance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="preview-email">Email (optional)</label>
+                                    <input type="email" id="preview-email" placeholder="your@email.com">
+                                    <small class="hint">Only if you'd like us to follow up</small>
+                                </div>
+                                <button class="btn-primary submit-btn">Submit Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Settings -->
+                    <div class="form-settings">
+                        <h3><i class="fas fa-cog"></i> Form Settings</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="require-rating" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <div class="setting-info">
+                                    <h4>Require Rating</h4>
+                                    <p>Users must provide a rating</p>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="anonymous" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <div class="setting-info">
+                                    <h4>Allow Anonymous</h4>
+                                    <p>Users can submit without email</p>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label class="switch">
+                                    <input type="checkbox" id="auto-response">
+                                    <span class="slider"></span>
+                                </label>
+                                <div class="setting-info">
+                                    <h4>Auto-Response</h4>
+                                    <p>Send automatic thank you email</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration Options -->
+                        <div class="integration-options">
+                            <h4><i class="fas fa-puzzle-piece"></i> Integrations</h4>
+                            <div class="integration-cards">
+                                <div class="integration-card">
+                                    <i class="fab fa-slack"></i>
+                                    <span>Slack</span>
+                                    <label class="switch small">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="integration-card">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Email</span>
+                                    <label class="switch small">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="integration-card">
+                                    <i class="fab fa-google"></i>
+                                    <span>Google Sheets</span>
+                                    <label class="switch small">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Share Options -->
+                        <div class="share-options">
+                            <h4><i class="fas fa-share-alt"></i> Share Your Form</h4>
+                            <div class="share-buttons">
+                                <button class="share-btn email">
+                                    <i class="fas fa-envelope"></i> Email
+                                </button>
+                                <button class="share-btn link">
+                                    <i class="fas fa-link"></i> Get Link
+                                </button>
+                                <button class="share-btn embed">
+                                    <i class="fas fa-code"></i> Embed
+                                </button>
+                            </div>
+                            <div class="link-display">
+                                <input type="text" readonly value="https://feedbackbot.com/forms/abc123" id="form-link">
+                                <button class="btn-copy" id="copy-link-btn">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="analytics-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Detailed Analytics</h2>
+                    <div class="analytics-filters">
+                        <select id="time-period">
+                            <option value="7d">Last 7 days</option>
+                            <option value="30d">Last 30 days</option>
+                            <option value="90d">Last 90 days</option>
+                            <option value="1y">Last year</option>
+                        </select>
+                        <select id="feedback-type">
+                            <option value="all">All Feedback</option>
+                            <option value="positive">Positive Only</option>
+                            <option value="negative">Negative Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card large">
+                        <h3><i class="fas fa-chart-line"></i> Response Timeline</h3>
+                        <div class="timeline-chart">
+                            <!-- Timeline chart would go here -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-clock"></i> Response Time</h3>
+                        <div class="response-time">
+                            <div class="time-metric">
+                                <span class="metric-value">2.4</span>
+                                <span class="metric-label">Avg. Hours to Respond</span>
+                            </div>
+                            <div class="time-trend positive">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>15% faster than last month</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-tags"></i> Top Categories</h3>
+                        <div class="category-list">
+                            <div class="category-item">
+                                <span class="category-name">Feature Requests</span>
+                                <span class="category-count">42%</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">Bug Reports</span>
+                                <span class="category-count">28%</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">UI/UX</span>
+                                <span class="category-count">18%</span>
+                            </div>
+                            <div class="category-item">
+                                <span class="category-name">Performance</span>
+                                <span class="category-count">12%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Top Locations</h3>
+                        <div class="locations-list">
+                            <div class="location-item">
+                                <span class="location-name">United States</span>
+                                <span class="location-count">32%</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-name">United Kingdom</span>
+                                <span class="location-count">15%</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-name">Germany</span>
+                                <span class="location-count">12%</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-name">Canada</span>
+                                <span class="location-count">8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Responses Section -->
+            <section id="responses" class="responses-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-inbox"></i> All Feedback Responses</h2>
+                    <div class="response-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search feedback..." id="feedback-search">
+                        </div>
+                        <select id="response-filter">
+                            <option value="all">All Responses</option>
+                            <option value="unread">Unread</option>
+                            <option value="replied">Replied</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                        <button class="btn-secondary" id="export-btn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="responses-container">
+                    <div class="responses-list" id="responses-list">
+                        <!-- Feedback responses will be loaded here -->
+                    </div>
+                    <div class="response-detail" id="response-detail">
+                        <div class="empty-detail">
+                            <i class="fas fa-comment-alt"></i>
+                            <h3>Select a feedback to view details</h3>
+                            <p>Click on any feedback from the list to see the complete message and respond.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <div class="toast-content">
+                <i class="fas fa-check-circle"></i>
+                <span class="toast-message">Link copied to clipboard!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
